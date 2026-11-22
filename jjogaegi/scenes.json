@@ -1,0 +1,47 @@
+{
+ "title": "쪼개기 법칙 서평",
+ "output": "jjogaegi",
+ "rate": "-6%",
+ "scenes": [
+  {
+   "id": "s01",
+   "voice": "female",
+   "narration": "해야 할 일은 분명한데, 왜 우리는 시작조차 하지 못할까요?"
+  },
+  {
+   "id": "s02",
+   "voice": "female",
+   "narration": "오늘의 책은 허규형 작가의 쪼개기 법칙입니다."
+  },
+  {
+   "id": "s03",
+   "voice": "female",
+   "narration": "능력이 부족해서가 아니라, 너무 큰 문제를 한 덩어리로 바라보고 있었던 건 아닐까요?"
+  },
+  {
+   "id": "s04",
+   "voice": "female",
+   "narration": "나를 하나씩 나누어 보다 보면, 보이지 않던 나의 기준이 조금씩 드러납니다."
+  },
+  {
+   "id": "s05",
+   "voice": "female",
+   "narration": "작아 보일지라도, 끝까지 마무리했다는 경험. 그것이 다음 걸음의 힘이 됩니다."
+  },
+  {
+   "id": "s06",
+   "voice": "female",
+   "narration": "쪼갰는데도 어렵다면, 내가 가능한 수준까지 다시 쪼개어 시작해 보세요."
+  },
+  {
+   "id": "s07",
+   "voice": "female",
+   "narration": "작은 시작이, 큰 용기를 불러옵니다."
+  },
+  {
+   "id": "s08",
+   "voice": "female",
+   "narration": "큰 용기보다 작은 시작. 당신의 첫 단계는 무엇인가요?"
+  }
+ ]
+}

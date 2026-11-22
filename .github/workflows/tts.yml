@@ -19,12 +19,25 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install edge-tts==7.3.1 mutagen==1.48.1
+      - name: Pick project
+        run: |
+          P="${{ github.event.inputs.project }}"
+          if [ -z "$P" ]; then P=$(git diff --name-only HEAD~1 HEAD | grep '/scenes.json$' | head -1 | cut -d/ -f1); fi
+          echo "PROJECT=${P:-day3}" >> "$GITHUB_ENV"
+      - name: Fetch extra audio
+        run: |
+          if [ -f "$PROJECT/fetch.txt" ]; then
+            mkdir -p "$PROJECT/extra"
+            while read -r name url; do [ -n "$name" ] && curl -sSL -o "$PROJECT/extra/$name" "$url" || true; done < "$PROJECT/fetch.txt"
+          fi
       - name: Synthesize
-        run: python tts.py "${{ github.event.inputs.project || 'day3' }}"
+        run: python tts.py "$PROJECT"
       - name: Commit audio
         run: |
           git config user.name "github-actions[bot]"

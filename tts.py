@@ -20,6 +20,7 @@ _C.WSS_URL = _CM.WSS_URL = ("wss://api.msedgeservices.com/tts/cognitiveservices/
 RATE = "+8%"
 
 async def synth(text, voice, path):
+    global RATE
     c = edge_tts.Communicate(text, VOICES[voice], rate=RATE, boundary="SentenceBoundary")
     buf, cues = bytearray(), []
     async for ch in c.stream():
@@ -32,7 +33,10 @@ async def synth(text, voice, path):
     return cues
 
 async def main(d):
-    scenes = load(d, "scenes.json")["scenes"]
+    meta = load(d, "scenes.json")
+    scenes = meta["scenes"]
+    global RATE
+    RATE = meta.get("rate", RATE)
     tp = os.path.join(d, "tts.json")
     old = load(d, "tts.json") if os.path.exists(tp) else {}
     os.makedirs(os.path.join(d, "audio"), exist_ok=True)
